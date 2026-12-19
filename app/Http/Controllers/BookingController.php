@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Booking;
 use App\Models\Field;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -22,10 +23,15 @@ class BookingController extends Controller
         $field = Field::findOrFail($validated['field_id']);
         $price = $field->price_per_hour;
 
-        return DB::transaction(function () use ($validated, $price) {
-            // Cek apakah waktu booking sudah diambil + kunci baris untuk cegah race condition
+        $startTime = Carbon::parse($validated['booking_time']);
+        $windowStart = $startTime->copy()->subHour();
+        $windowEnd = $startTime->copy()->addHour();
+
+        return DB::transaction(function () use ($validated, $price, $windowStart, $windowEnd) {
+            // Cek apakah ada booking yang tumpang tindih dalam rentang 1 jam
             $existingBooking = Booking::where('field_id', $validated['field_id'])
-                ->where('booking_time', $validated['booking_time'])
+                ->where('booking_time', '>', $windowStart)
+                ->where('booking_time', '<', $windowEnd)
                 ->whereIn('status', ['pending', 'confirmed'])
                 ->lockForUpdate()
                 ->exists();
