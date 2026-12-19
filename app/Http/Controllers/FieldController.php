@@ -9,7 +9,7 @@ class FieldController extends Controller
 {
     public function index()
     {
-        $fields = Field::with('images')->get();
+        $fields = Field::with('images')->paginate(9);
         $categories = Category::all();
 
         return view('home', compact('fields', 'categories'));
