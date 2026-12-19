@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Resources\BookingResource\Widgets;
+namespace App\Filament\Resources\BookingResource\Pages\Widgets;
 
 use App\Models\Booking;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
