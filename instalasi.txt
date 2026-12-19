@@ -1,13 +1,20 @@
-# Langkah 1: buat database di phpmyadmin
-nama database: booking-lapangan
+# Langkah 1: clone repositori
+git clone https://github.com/hidayatulistiqomah/booking-lapangan-maintenance.git
 
-# Langkah 2: import databse ke dalam database booking-lapangan
+# Langkah 2: buat database di phpMyAdmin / MySQL
+nama database: booking-lapangan (sesuaikan DB_DATABASE di .env)
 
+# Langkah 3: import database ke dalam database booking-lapangan
 File: database/booking-lapangan.sql
 
-# Langkah 3: jalankan perintah berikut untuk menjalankan aplikasi
-php artisan serve
-# Langkah 4: buka browser dan akses alamat http://localhost:8000/
+# Langkah 4: siapkan storage link dan verifikasi awal
+php artisan storage:link
+php artisan test
+vendor/bin/pint --test
 
-# Langkah 5: buat akun admin baru secara aman lalu login melalui http://localhost:8000/admin
+# Langkah 5: jalankan aplikasi
+php artisan serve
+# Buka browser dan akses http://localhost:8000/
+
+# Langkah 6: buat akun admin baru lalu login melalui http://localhost:8000/admin
 php artisan make:filament-user

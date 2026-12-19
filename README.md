@@ -82,7 +82,7 @@ Pastikan Anda telah menginstal:
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/username/booking-lapangan.git
+git clone https://github.com/hidayatulistiqomah/booking-lapangan-maintenance.git
 cd booking-lapangan
 
 # 2. Install dependencies
@@ -114,11 +114,13 @@ php artisan key:generate
 3. **Import database & jalankan migrasi**
    ```bash
    # Jika menggunakan file SQL
-   mysql -u your_username -p booking0lapangan < database/booking-lapangan.sql
+   mysql -u your_username -p booking-lapangan < database/booking-lapangan.sql
    
    # Atau jalankan migrasi
    php artisan migrate --seed
-   ```
+
+   # Buat symlink storage untuk file upload/gambar
+   php artisan storage:link
 
 ### Menjalankan Aplikasi
 
