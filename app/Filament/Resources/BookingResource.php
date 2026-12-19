@@ -215,7 +215,7 @@ class BookingResource extends Resource
     public static function getWidgets(): array
     {
         return [
-            BookingResource\Widgets\BookingStatsWidget::class,
+            BookingResource\Pages\Widgets\BookingStatsWidget::class,
         ];
     }
 
