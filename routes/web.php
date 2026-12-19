@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\FieldController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\FieldController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [FieldController::class, 'index'])->name('home');

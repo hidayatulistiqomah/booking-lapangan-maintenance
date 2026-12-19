@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Filament\Widgets;
 
 use App\Models\Field;
@@ -9,8 +10,8 @@ use Filament\Widgets\TableWidget as BaseWidget;
 class RecentActivityWidget extends BaseWidget
 {
     protected static ?string $heading = 'Aktivitas Terbaru';
-    
-    protected int | string | array $columnSpan = 'full';
+
+    protected int|string|array $columnSpan = 'full';
 
     public function table(Table $table): Table
     {
@@ -24,7 +25,7 @@ class RecentActivityWidget extends BaseWidget
                 Tables\Columns\TextColumn::make('name')
                     ->label('Nama Lapangan')
                     ->searchable(),
-                    
+
                 Tables\Columns\TextColumn::make('category.name')
                     ->label('Kategori')
                     ->badge()
@@ -37,13 +38,12 @@ class RecentActivityWidget extends BaseWidget
 
                         default => 'gray',
                     }),
-                    
-                    
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Dibuat')
                     ->dateTime('d M Y H:i')
                     ->sortable(),
-                    
+
                 Tables\Columns\TextColumn::make('updated_at')
                     ->label('Diperbarui')
                     ->dateTime('d M Y H:i')

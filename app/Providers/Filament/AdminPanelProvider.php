@@ -6,12 +6,12 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Widgets;
-use Filament\Navigation\NavigationGroup;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -45,7 +45,7 @@ class AdminPanelProvider extends PanelProvider
                 \App\Filament\Widgets\MonthlyTrendWidget::class,
                 \App\Filament\Widgets\PopularFieldsWidget::class,
                 \App\Filament\Widgets\RecentActivityWidget::class,
-                
+
                 // Default widgets
                 Widgets\AccountWidget::class,
                 Widgets\FilamentInfoWidget::class,
@@ -65,7 +65,7 @@ class AdminPanelProvider extends PanelProvider
                 Authenticate::class,
             ])
             ->brandName('Sistem Booking Lapangan')
-            //->brandLogo(asset('images/logo.png'))
+            // ->brandLogo(asset('images/logo.png'))
             ->favicon(asset('images/favicon.ico'))
             ->darkMode(true)
             ->sidebarCollapsibleOnDesktop()

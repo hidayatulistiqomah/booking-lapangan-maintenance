@@ -3,15 +3,15 @@
 namespace App\Filament\Widgets;
 
 use App\Models\Field;
-use Filament\Widgets\TableWidget;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Filament\Widgets\TableWidget;
 
 class PopularFieldsWidget extends TableWidget
 {
     protected static ?string $heading = 'Lapangan Populer';
-        protected int | string | array $columnSpan = 'full';
 
+    protected int|string|array $columnSpan = 'full';
 
     public function table(Table $table): Table
     {
