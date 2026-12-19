@@ -5,13 +5,12 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\BookingResource\Pages;
 use App\Models\Booking;
 use Filament\Forms;
+use Filament\Forms\Form;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Filament\Forms\Form;
-use Filament\Tables\Table;
-use Illuminate\Support\Facades\Http;
-use Filament\Notifications\Notification;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Log;
 
@@ -148,13 +147,13 @@ class BookingResource extends Resource
                                         \Filament\Notifications\Actions\Action::make('send_whatsapp')
                                             ->label('Kirim WhatsApp')
                                             ->url($whatsappUrl)
-                                            ->openUrlInNewTab()
+                                            ->openUrlInNewTab(),
                                     ])
                                     ->persistent()
                                     ->send();
                             }
                         } catch (\Exception $e) {
-                            Log::error('WhatsApp error: ' . $e->getMessage());
+                            Log::error('WhatsApp error: '.$e->getMessage());
 
                             $whatsappUrl = self::generateWhatsAppWebUrl(
                                 $record->whatsapp_number,
@@ -169,7 +168,7 @@ class BookingResource extends Resource
                                     \Filament\Notifications\Actions\Action::make('send_whatsapp')
                                         ->label('Kirim WhatsApp')
                                         ->url($whatsappUrl)
-                                        ->openUrlInNewTab()
+                                        ->openUrlInNewTab(),
                                 ])
                                 ->persistent()
                                 ->send();
@@ -233,11 +232,11 @@ class BookingResource extends Resource
         $phoneNumber = preg_replace('/\D/', '', $phoneNumber);
 
         if (substr($phoneNumber, 0, 1) == '0') {
-            $phoneNumber = '62' . substr($phoneNumber, 1);
+            $phoneNumber = '62'.substr($phoneNumber, 1);
         }
 
         if (substr($phoneNumber, 0, 2) != '62') {
-            $phoneNumber = '62' . $phoneNumber;
+            $phoneNumber = '62'.$phoneNumber;
         }
 
         return $phoneNumber;

@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Field;
 use App\Models\Category;
-use Illuminate\Http\Request;
+use App\Models\Field;
 
 class FieldController extends Controller
 {
@@ -12,12 +11,14 @@ class FieldController extends Controller
     {
         $fields = Field::with('images')->get();
         $categories = Category::all();
+
         return view('home', compact('fields', 'categories'));
     }
 
     public function show($id)
     {
         $field = Field::with('images')->findOrFail($id);
+
         return view('detail', compact('field'));
     }
 }

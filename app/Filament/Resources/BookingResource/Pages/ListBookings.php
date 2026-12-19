@@ -24,7 +24,7 @@ class ListBookings extends ListRecords
             BookingStatsWidget::class,
         ];
     }
-    
+
     public function getTitle(): string
     {
         return 'Manajemen Booking';

@@ -5,11 +5,10 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\FieldResource\Pages;
 use App\Models\Field;
 use Filament\Forms;
+use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Filament\Forms\Form;
 use Filament\Tables\Table;
-use Illuminate\Support\Str;
 
 class FieldResource extends Resource
 {
@@ -51,26 +50,26 @@ class FieldResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-           ->columns([
-    Tables\Columns\ImageColumn::make('images')
-        ->label('Gambar')
-        ->getStateUsing(function (Field $record) {
-            if (!$record->images || $record->images->isEmpty()) {
-                return null;
-            }
-            
-            $firstImage = $record->images->first();
-            $imagePath = $firstImage->image_path ?? $firstImage->path ?? null;
-            
-            if (!$imagePath) {
-                return null;
-            }
-            
-            // Return path lengkap dari storage
- return url('storage/field-images/' . basename($imagePath));
-                })
-        ->disk('public')
-        ->size(100),
+            ->columns([
+                Tables\Columns\ImageColumn::make('images')
+                    ->label('Gambar')
+                    ->getStateUsing(function (Field $record) {
+                        if (! $record->images || $record->images->isEmpty()) {
+                            return null;
+                        }
+
+                        $firstImage = $record->images->first();
+                        $imagePath = $firstImage->image_path ?? $firstImage->path ?? null;
+
+                        if (! $imagePath) {
+                            return null;
+                        }
+
+                        // Return path lengkap dari storage
+                        return url('storage/field-images/'.basename($imagePath));
+                    })
+                    ->disk('public')
+                    ->size(100),
                 Tables\Columns\TextColumn::make('name')
                     ->label('Nama Lapangan')
                     ->searchable(),
@@ -79,7 +78,7 @@ class FieldResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('price_per_hour')
                     ->label('Harga per Jam')
-                    ->formatStateUsing(fn ($state) => 'Rp ' . number_format($state, 0, ',', '.'))
+                    ->formatStateUsing(fn ($state) => 'Rp '.number_format($state, 0, ',', '.'))
                     ->sortable(),
                 Tables\Columns\TextColumn::make('location')
                     ->label('Lokasi')

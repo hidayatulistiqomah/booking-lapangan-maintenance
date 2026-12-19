@@ -1,27 +1,28 @@
 <?php
+
 namespace App\Filament\Widgets;
 
 use App\Models\Field;
-use Filament\Widgets\ChartWidget;
 use Carbon\Carbon;
+use Filament\Widgets\ChartWidget;
 
 class MonthlyTrendWidget extends ChartWidget
 {
     protected static ?string $heading = 'Tren Lapangan 12 Bulan Terakhir';
-    
+
     protected function getData(): array
     {
         $months = [];
         $data = [];
-        
+
         for ($i = 11; $i >= 0; $i--) {
             $month = Carbon::now()->subMonths($i);
             $months[] = $month->format('M Y');
-            
+
             $count = Field::whereYear('created_at', $month->year)
                 ->whereMonth('created_at', $month->month)
                 ->count();
-                
+
             $data[] = $count;
         }
 

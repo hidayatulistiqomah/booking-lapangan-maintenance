@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Filament\Widgets;
 
 use App\Models\Field;
@@ -19,12 +20,12 @@ class FieldStatsWidget extends BaseWidget
                 ->descriptionIcon('heroicon-m-building-office-2')
                 ->color('success'),
 
-            Stat::make('Potensi Pendapatan', 'Rp ' . number_format($totalRevenue, 0, ',', '.'))
+            Stat::make('Potensi Pendapatan', 'Rp '.number_format($totalRevenue, 0, ',', '.'))
                 ->description('Per bulan (estimasi)')
                 ->descriptionIcon('heroicon-m-currency-dollar')
                 ->color('warning'),
-                
-            Stat::make('Rata-rata Harga', 'Rp ' . number_format($avgPrice, 0, ',', '.'))
+
+            Stat::make('Rata-rata Harga', 'Rp '.number_format($avgPrice, 0, ',', '.'))
                 ->description('Per jam')
                 ->descriptionIcon('heroicon-m-calculator')
                 ->color('primary'),
