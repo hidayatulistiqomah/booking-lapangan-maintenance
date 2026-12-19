@@ -1,9 +1,10 @@
-﻿---
+---
 name: Laporan temuan
 about: Catat bug, code smell, dependency usang, atau perbaikan lain
 title: "[jenis] Judul singkat temuan"
-labels:
-assignees:
+labels: ''
+assignees: ''
+
 ---
 
 ## Deskripsi masalah
@@ -23,3 +24,4 @@ Apa yang salah, dengan bahasa yang jelas.
 
 ## Bukti (opsional)
 Screenshot, log error, atau output perintah.
+```[cite: 12, 13]
