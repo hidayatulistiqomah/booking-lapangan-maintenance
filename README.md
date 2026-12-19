@@ -130,12 +130,14 @@ php artisan serve
 # http://localhost:8000
 ```
 
-### 🔐 Akun Default
+### 🔐 Akun Admin
 
-| Role | Email | Password |
-|------|--------|----------|
-| **Admin** | admin@gmail.com | admin123 |
+Untuk alasan keamanan, kredensial admin default tidak dicantumkan di dokumentasi.
+Buat akun admin baru secara aman dengan menjalankan perintah:
 
+```bash
+php artisan make:filament-user
+```
 
 ---
 
